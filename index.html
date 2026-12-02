@@ -1,172 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#06132d">
-
   <title>La magia de la Navidad vive en nuestro hogar</title>
-
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
-
-  <!-- NIEVE -->
   <div id="snow"></div>
 
-  <!-- PORTADA PRINCIPAL -->
   <header class="hero">
     <div class="hero-content">
-
       <p class="eyebrow">✨ UNA ÉPOCA PARA RECORDAR ✨</p>
-
       <h1>🎄 La magia de la Navidad vive en nuestro hogar 🎁</h1>
-
-      <p class="subtitle">
-        Donde hay amor, unión y alegría, siempre será Navidad.
-      </p>
-
+      <p class="subtitle">Donde hay amor, unión y alegría, siempre será Navidad.</p>
       <div class="gold-line"></div>
-
-      <p class="welcome-message">
-        Que cada luz ilumine nuestros corazones y cada recuerdo
-        nos recuerde lo hermoso que es compartir en familia.
-      </p>
-
+      <p class="welcome-message">Que cada luz ilumine nuestros corazones y cada recuerdo nos recuerde lo hermoso que es compartir en familia.</p>
     </div>
   </header>
 
   <div class="section-divider">✦ ❄ ✦ ❄ ✦</div>
 
-  <!-- GALERÍA ORIGINAL -->
   <main>
-
     <section class="gallery-section" id="galeria">
-
       <h2>❤️ Nuestros recuerdos de Navidad ❤️</h2>
+      <p class="gallery-description">Cada fotografía guarda un momento especial. Disfrutemos juntos la magia de estos recuerdos.</p>
 
-      <p class="gallery-description">
-        Cada fotografía guarda un momento especial.
-        Disfrutemos juntos la magia de estos recuerdos.
-      </p>
+      <h3 class="carousel-heading">✨ Nuestros primeros 8 recuerdos ✨</h3>
+      <p class="carousel-description">Ocho momentos especiales girando alrededor de la Navidad.</p>
+      <div class="carousel-stage">
+        <div class="carousel" id="carousel" aria-label="Carrusel de los primeros ocho recuerdos"></div>
+      </div>
 
+      <div class="remaining-heading">
+        <h3>🎄 Más recuerdos para compartir 🎄</h3>
+        <p>Y aquí están los demás momentos especiales de nuestra Navidad.</p>
+      </div>
       <div class="gallery" id="gallery"></div>
-
     </section>
 
     <div class="section-divider">✦ 🎄 ✦ 🎁 ✦</div>
 
-    <!-- FOTOGRAFÍA ESPECIAL AL FINAL DE LAS IMÁGENES -->
     <section class="final-photo-section">
-
       <div class="final-photo-frame">
-        <img
-          src="img/final-navidad.png.png"
-          alt="Un recuerdo especial de nuestra Navidad"
-          loading="lazy"
-        >
+        <img src="img/final-navidad.png.png" alt="Un recuerdo especial de nuestra Navidad" loading="lazy">
       </div>
-
-      <p class="final-photo-caption">
-        ❤️ Un recuerdo especial de nuestra Navidad ❤️
-      </p>
-
+      <p class="final-photo-caption">❤️ Un recuerdo especial de nuestra Navidad ❤️</p>
     </section>
 
-    <!-- MENSAJE NAVIDEÑO ORIGINAL -->
     <section class="christmas-message">
-
       <h2>🎅 El verdadero regalo de la Navidad</h2>
-
-      <p>
-        La Navidad no se trata solamente de luces, adornos o regalos.
-        Su verdadera magia está en compartir, en abrazarnos,
-        en reír juntos y en valorar a las personas que hacen
-        de nuestro hogar un lugar especial.
-      </p>
-
-      <p>
-        Que nunca nos falten motivos para reunirnos,
-        agradecer y crear nuevos recuerdos.
-      </p>
-
-      <p class="final-quote">
-        ✨ Que la magia de la Navidad viva siempre en nuestro hogar. ✨
-      </p>
-
+      <p>La Navidad no se trata solamente de luces, adornos o regalos. Su verdadera magia está en compartir, en abrazarnos, en reír juntos y en valorar a las personas que hacen de nuestro hogar un lugar especial.</p>
+      <p>Que nunca nos falten motivos para reunirnos, agradecer y crear nuevos recuerdos.</p>
+      <p class="final-quote">✨ Que la magia de la Navidad viva siempre en nuestro hogar. ✨</p>
     </section>
-
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer>
     <p>🎄 La magia de la Navidad vive en nuestro hogar 🎄</p>
     <span>Hecho con amor para recordar nuestros momentos especiales ❤️</span>
   </footer>
 
-  <!-- BOTÓN DE MÚSICA -->
-  <button
-    id="musicButton"
-    class="music-button"
-    type="button"
-  >
-    🎵 Activar música
-  </button>
-
+  <button id="musicButton" class="music-button" type="button">🎵 Activar música</button>
   <audio id="christmasMusic" src="music/navidad.mp3" loop></audio>
 
-  <!-- VISOR DE FOTOGRAFÍAS -->
-  <div
-    id="lightbox"
-    class="lightbox"
-    aria-hidden="true"
-  >
-
-    <button
-      id="closeLightbox"
-      class="close-lightbox"
-      type="button"
-      aria-label="Cerrar fotografía"
-    >
-      ×
-    </button>
-
-    <button
-      id="prevPhoto"
-      class="photo-arrow prev"
-      type="button"
-      aria-label="Fotografía anterior"
-    >
-      ❮
-    </button>
-
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="closeLightbox" class="close-lightbox" type="button" aria-label="Cerrar fotografía">×</button>
+    <button id="prevPhoto" class="photo-arrow prev" type="button" aria-label="Fotografía anterior">❮</button>
     <div class="lightbox-content">
-
-      <img
-        id="lightboxImage"
-        src=""
-        alt="Fotografía ampliada"
-      >
-
+      <img id="lightboxImage" src="" alt="Fotografía ampliada">
       <p id="lightboxMessage"></p>
-
       <p id="photoCounter"></p>
-
     </div>
-
-    <button
-      id="nextPhoto"
-      class="photo-arrow next"
-      type="button"
-      aria-label="Fotografía siguiente"
-    >
-      ❯
-    </button>
-
+    <button id="nextPhoto" class="photo-arrow next" type="button" aria-label="Fotografía siguiente">❯</button>
   </div>
-
 </body>
 </html>
