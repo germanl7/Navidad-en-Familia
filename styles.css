@@ -47,8 +47,8 @@ body {
 
   background:
     linear-gradient(
-      rgba(3, 12, 30, .62),
-      rgba(3, 12, 30, .78)
+      rgba(13, 28, 19, .58),
+      rgba(13, 28, 19, .76)
     ),
     url("img/portada.png.png") center 45% / cover no-repeat;
 
@@ -226,7 +226,7 @@ body {
   border-radius: 9px;
   border: 2px solid #fff0bd;
 
-  background: #101b35;
+  background: #26382a;
   cursor: pointer;
 
   transition: transform .3s ease;
@@ -316,7 +316,7 @@ body {
   line-height: 1.9;
   color: #fff0d2;
 
-  background: rgba(5, 16, 40, .78);
+  background: rgba(20, 39, 27, .84);
   border: 2px solid #dcae4c;
   border-radius: 22px;
 
@@ -378,7 +378,7 @@ footer span {
   border-radius: 30px;
 
   color: #ffe9ad;
-  background: rgba(5, 17, 43, .95);
+  background: rgba(22, 43, 29, .96);
 
   font-size: 14px;
   cursor: pointer;
@@ -429,7 +429,7 @@ footer span {
   inset: 0;
   z-index: 20;
 
-  background: rgba(2, 7, 20, .97);
+  background: rgba(10, 23, 16, .97);
 
   align-items: center;
   justify-content: center;
@@ -485,7 +485,7 @@ footer span {
   height: 45px;
 
   color: white;
-  background: #ffffff20;
+  background: #e8d7b520;
   border: 1px solid #ffdc79;
   border-radius: 50%;
 
@@ -791,7 +791,7 @@ footer span {
   object-fit: cover;
   border: 2px solid #fff0bd;
   border-radius: 7px;
-  background: #101b35;
+  background: #26382a;
 }
 
 .carousel-number {
@@ -1002,7 +1002,7 @@ footer span {
   transform: translate(-50%, -50%);
   padding: 0 22px;
   color: #ffda79;
-  background: #0b1934;
+  background: #1b3023;
   font-size: 20px;
   letter-spacing: 5px;
   text-shadow: 0 0 14px #ffca55;
