@@ -905,7 +905,7 @@ footer span {
 }
 .circular-gallery-stage {
   position: sticky;
-  top: 50%;
+  top: calc(50vh - 280px);
   height: 560px;
   margin-top: -280px;
   transform: translateY(0);
@@ -977,7 +977,7 @@ footer span {
 }
 @media (max-width: 600px) {
   .circular-gallery-section { min-height: 1250px; }
-  .circular-gallery-stage { height: 420px; margin-top: -210px; }
+  .circular-gallery-stage { height: 420px; margin-top: -210px; top: calc(50vh - 210px); }
   .circular-gallery { width: 94vw; height: 420px; }
   .circular-photo-card { width: 132px; min-height: 137px; padding: 6px; }
   .circular-photo-card img { height: 88px; }
