@@ -69,7 +69,12 @@ photos.slice(8, 17).forEach((photo, offset) => {
   dot.className = "memory-dot";
   dot.setAttribute("aria-label", `Mostrar recuerdo ${index + 1}`);
   dot.addEventListener("click", () => {
-    card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    const cardRect = card.getBoundingClientRect();
+    const trackRect = memoryCarousel.getBoundingClientRect();
+    const targetLeft = memoryCarousel.scrollLeft
+      + (cardRect.left - trackRect.left)
+      - (memoryCarousel.clientWidth - cardRect.width) / 2;
+    memoryCarousel.scrollTo({ left: targetLeft, behavior: "smooth" });
   });
   memoryDots.appendChild(dot);
 });
@@ -108,7 +113,8 @@ function updateMemoryCarouselControls() {
 function moveMemoryCarousel(direction) {
   const card = memoryCards[0];
   if (!card) return;
-  const gap = 16;
+  const styles = window.getComputedStyle(memoryCarousel);
+  const gap = parseFloat(styles.columnGap || styles.gap) || 0;
   const distance = card.getBoundingClientRect().width + gap;
   memoryCarousel.scrollBy({ left: direction * distance, behavior: "smooth" });
 }
@@ -128,6 +134,30 @@ memoryCarousel.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateMemoryCarouselControls);
 updateMemoryCarouselControls();
+
+// Fotografías 18 a 21: últimos recuerdos de la galería.
+photos.slice(17).forEach((photo, offset) => {
+  const index = offset + 17;
+  const card = document.createElement("article");
+  card.className = "photo-card";
+
+  const img = document.createElement("img");
+  img.src = photo.image;
+  img.alt = `Recuerdo navideño ${index + 1}`;
+  img.loading = "lazy";
+  img.addEventListener("click", () => openPhoto(index));
+
+  const number = document.createElement("p");
+  number.className = "photo-number";
+  number.textContent = `✨ Recuerdo ${index + 1} ✨`;
+
+  const message = document.createElement("p");
+  message.className = "photo-message";
+  message.textContent = photo.message;
+
+  card.append(img, number, message);
+  gallery.appendChild(card);
+});
 
 // Animación de aparición de las tarjetas inferiores.
 if ("IntersectionObserver" in window) {
