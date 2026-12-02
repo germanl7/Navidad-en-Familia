@@ -21,6 +21,10 @@ const photos = [
     message: "La Navidad es más hermosa cuando se comparte con quienes amamos.",
   },
   {
+    image: "img/foto3.png.jpeg",
+    message: "Que la unión y el cariño hagan de cada instante un recuerdo inolvidable.",
+  },
+  {
     image: "img/foto4.png.png",
     message:
       "Que la alegría de estas fechas ilumine cada rincón de nuestro hogar.",
