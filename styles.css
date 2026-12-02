@@ -916,12 +916,13 @@ footer span {
 }
 
 .memory-carousel {
+  --memory-card-width: 250px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 250px;
+  grid-auto-columns: var(--memory-card-width);
   gap: 16px;
   width: 100%;
-  padding: 22px 0 30px;
+  padding: 22px max(0px, calc((100% - var(--memory-card-width)) / 2)) 30px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -1069,9 +1070,10 @@ footer span {
   }
 
   .memory-carousel {
-    grid-auto-columns: min(230px, 72vw);
+    --memory-card-width: min(230px, 72vw);
     gap: 12px;
-    padding: 18px 0 24px;
+    padding-top: 18px;
+    padding-bottom: 24px;
   }
 
   .memory-carousel-card {
