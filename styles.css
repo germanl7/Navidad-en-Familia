@@ -880,6 +880,10 @@ footer span {
    El giro responde al desplazamiento de página.
 ========================================== */
 .circular-gallery-section {
+  margin-top: 110px;
+  padding-top: 55px;
+  border-top: 1px solid #dcae4c80;
+
   position: relative;
   min-height: 1450px;
   margin: 25px auto 20px;
@@ -887,6 +891,7 @@ footer span {
   isolation: isolate;
 }
 .circular-gallery-intro {
+  margin-bottom: 24px;
   position: relative;
   z-index: 2;
   padding: 10px 16px 0;
@@ -985,4 +990,32 @@ footer span {
 }
 @media (prefers-reduced-motion: reduce) {
   .circular-photo-card { transition: none; }
+}
+
+
+/* Separación visual entre el carrusel 3D y la galería circular */
+.circular-gallery-section::before {
+  content: "✦ ❄ ✦ 🎄 ✦ ❄ ✦";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 22px;
+  color: #ffda79;
+  background: #0b1934;
+  font-size: 20px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 14px #ffca55;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .circular-gallery-section {
+    margin-top: 80px;
+    padding-top: 42px;
+  }
+  .circular-gallery-intro { margin-bottom: 16px; }
+  .circular-gallery-section::before {
+    font-size: 15px;
+    letter-spacing: 2px;
+  }
 }
