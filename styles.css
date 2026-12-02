@@ -877,217 +877,234 @@ footer span {
 
 
 /* ==========================================
-   GALERÍA CIRCULAR: FOTOS 9 A 17
-   El giro responde al desplazamiento de página.
+   NUEVO CARRUSEL HORIZONTAL: FOTOS 9 A 17
+   Adaptación navideña del ejemplo enviado.
+   Usa scroll-snap estándar como alternativa compatible.
 ========================================== */
-.circular-gallery-section {
-  margin-top: 110px;
-  padding-top: 55px;
-  border-top: 1px solid #dcae4c80;
 
+.memory-carousel-section {
   position: relative;
-  min-height: 1450px;
-  margin: 110px auto 20px;
-  padding: 55px 0 20px;
+  margin: 65px auto 28px;
+  padding: 42px 0 28px;
+  border-top: 1px solid #dcae4c80;
   isolation: isolate;
 }
-.circular-gallery-intro {
-  margin-bottom: 24px;
-  position: relative;
-  z-index: 2;
-  padding: 10px 16px 0;
+
+.memory-carousel-intro {
+  margin: 0 auto 22px;
+  padding: 0 16px;
   text-align: center;
 }
-.circular-gallery-intro h3 {
+
+.memory-carousel-intro h3 {
   color: #ffdc79;
   font-size: clamp(21px, 3vw, 29px);
   text-shadow: 0 0 12px #ffae24;
 }
-.circular-gallery-intro p,
-.circular-hint {
-  margin-top: 10px;
+
+.memory-carousel-intro p {
+  margin-top: 9px;
   color: #fff0d0;
   line-height: 1.7;
 }
-.circular-gallery-stage {
-  position: sticky;
-  top: calc(50vh - 280px);
-  height: 560px;
-  margin-top: -280px;
-  transform: translateY(0);
-  display: grid;
-  place-items: center;
-  overflow: visible;
-  pointer-events: none;
-}
-.circular-gallery {
+
+.memory-carousel-shell {
   position: relative;
-  width: min(560px, 94vw);
-  height: 560px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d99b3620 0%, #ffcf570d 48%, transparent 72%);
+  width: min(100%, 790px);
+  margin: 0 auto;
+  padding: 0 42px;
 }
-.circular-gallery::before {
-  content: "🎄";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 76px;
-  opacity: .82;
-  filter: drop-shadow(0 0 18px #ffcf57);
+
+.memory-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 250px;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 0 30px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-.circular-photo-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 170px;
-  min-height: 170px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  align-items: center;
+
+.memory-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.memory-carousel-card {
+  min-width: 0;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 9px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
   border: 2px solid #ffda78;
-  border-radius: 14px;
+  border-radius: 18px;
   color: #4c2912;
   background: linear-gradient(145deg, #ffefbd, #d99b36 42%, #fff0bd 75%, #b77720);
-  box-shadow: 0 0 17px #ffcb5380, 0 10px 22px #000b;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: filter .2s ease, opacity .2s ease;
-  transform-origin: center;
-}
-.circular-photo-card img {
-  display: block;
-  width: 100%;
-  height: 112px;
-  object-fit: cover;
-  border: 2px solid #fff0bd;
-  border-radius: 8px;
-}
-.circular-photo-card span {
-  color: #674018;
-  font-size: 12px;
-  font-weight: bold;
-}
-.circular-photo-card:hover {
-  filter: brightness(1.12) !important;
-}
-.circular-hint {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  width: 100%;
+  box-shadow: 0 0 16px #ffcb5380, 0 10px 22px #0009;
   text-align: center;
 }
-@media (max-width: 600px) {
-  .circular-gallery-section {
-    min-height: 1250px;
-    margin-top: 80px;
-    padding-top: 42px;
-  }
-  .circular-gallery-stage { height: 420px; margin-top: -210px; top: calc(50vh - 210px); }
-  .circular-gallery { width: 94vw; height: 420px; }
-  .circular-photo-card { width: 132px; min-height: 137px; padding: 6px; }
-  .circular-photo-card img { height: 88px; }
-  .circular-photo-card span { font-size: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .circular-photo-card { transition: none; }
-}
 
-
-/* Separación visual entre el carrusel 3D y la galería circular */
-.circular-gallery-section::before {
-  content: "✦ ❄ ✦ 🎄 ✦ ❄ ✦";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 0 22px;
-  color: #ffda79;
-  background: #1b3023;
-  font-size: 20px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 14px #ffca55;
+.memory-carousel-card h4 {
+  margin: 2px 0 0;
+  color: #674018;
+  font-size: 17px;
   white-space: nowrap;
 }
-@media (max-width: 600px) {
-  .circular-gallery-section {
-    margin-top: 80px;
-    padding-top: 42px;
-  }
-  .circular-gallery-intro { margin-bottom: 16px; }
-  .circular-gallery-section::before {
-    font-size: 15px;
-    letter-spacing: 2px;
-  }
+
+.memory-carousel-card p {
+  color: #4c2912;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-
-/* ==========================================
-   AJUSTE DE ESPACIO Y RECORRIDO DE LA RUEDA
-   La sección ya no deja un hueco exagerado ni
-   mantiene la galería atrapada al desplazarse.
-========================================== */
-.circular-gallery-section {
-  min-height: 1120px;
-  margin: 70px auto 25px;
-  padding: 42px 0 25px;
-  position: relative;
-  isolation: isolate;
+.memory-carousel-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 2px solid #fff0bd;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .25);
+  cursor: pointer;
+  transition: transform .25s ease, filter .25s ease;
 }
 
-.circular-gallery-intro {
-  margin: 0 auto 18px;
-  padding: 8px 16px 0;
+.memory-carousel-image:hover {
+  transform: scale(1.025);
+  filter: brightness(1.06);
 }
 
-.circular-gallery-stage {
-  position: sticky;
-  top: calc(50vh - 260px);
-  height: 520px;
-  margin: 0 auto;
+.memory-nav {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  overflow: visible;
-  pointer-events: none;
+  transform: translateY(-50%);
+  border: 1px solid #ffdc79;
+  border-radius: 50%;
+  color: #fff8e7;
+  background: #72502b;
+  box-shadow: 0 0 12px #ffcb5380;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, opacity .18s ease;
 }
 
-.circular-gallery {
-  width: min(560px, 94vw);
-  height: 520px;
+.memory-nav:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.1);
+  background: #98713b;
 }
 
-.circular-hint {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  margin: 0 auto;
-  padding: 8px 12px 0;
+.memory-nav:disabled {
+  opacity: .28;
+  cursor: default;
+}
+
+.memory-prev { left: 0; }
+.memory-next { right: 0; }
+
+.memory-carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 4px auto 0;
+  padding: 0 15px;
+}
+
+.memory-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid #ffdc79;
+  border-radius: 50%;
+  background: #72502b;
+  opacity: .48;
+  cursor: pointer;
+  transition: transform .18s ease, opacity .18s ease, background .18s ease;
+}
+
+.memory-dot.active {
+  transform: scale(1.25);
+  background: #ffdc79;
+  opacity: 1;
+}
+
+.memory-dot:focus-visible,
+.memory-nav:focus-visible {
+  outline: 2px dashed #fff0bd;
+  outline-offset: 4px;
+}
+
+.memory-hint {
+  position: static;
+  width: 100%;
+  margin: 14px auto 0;
+  padding: 0 12px;
+  color: #fff0d0;
   text-align: center;
+  line-height: 1.7;
 }
 
 @media (max-width: 600px) {
-  .circular-gallery-section {
-    min-height: 980px;
-    margin: 55px auto 20px;
-    padding: 34px 0 20px;
+  .memory-carousel-section {
+    margin: 48px auto 20px;
+    padding: 34px 0 22px;
   }
 
-  .circular-gallery-intro {
-    margin-bottom: 12px;
+  .memory-carousel-shell {
+    width: 100%;
+    padding: 0 34px;
   }
 
-  .circular-gallery-stage {
-    top: calc(50vh - 210px);
-    height: 420px;
-    margin: 0 auto;
+  .memory-carousel {
+    grid-auto-columns: min(230px, 72vw);
+    gap: 12px;
+    padding: 18px 0 24px;
   }
 
-  .circular-gallery {
-    width: 94vw;
-    height: 420px;
+  .memory-carousel-card {
+    padding: 8px;
+  }
+
+  .memory-carousel-card h4 {
+    font-size: 15px;
+  }
+
+  .memory-carousel-card p {
+    font-size: 12px;
+  }
+
+  .memory-nav {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .memory-hint {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-carousel {
+    scroll-behavior: auto;
+  }
+
+  .memory-carousel-image,
+  .memory-dot,
+  .memory-nav {
+    transition: none;
   }
 }
