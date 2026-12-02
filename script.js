@@ -6,6 +6,7 @@ const lightboxMessage = document.getElementById("lightboxMessage");
 const photoCounter = document.getElementById("photoCounter");
 
 let currentPhoto = 0;
+let previousFocusedElement = null;
 
 const photos = [["img/foto1.png.jpeg","Que nunca falten motivos para sonreír y agradecer por la vida."],["img/foto2.png.jpeg","La Navidad es más hermosa cuando se comparte con quienes amamos."],["img/foto3.png.jpeg","Que la unión y el cariño hagan de cada instante un recuerdo inolvidable."],["img/foto4.png.png","Que la alegría de estas fechas ilumine cada rincón de nuestro hogar."],["img/foto5.png.png","Una familia unida es el regalo más bonito de la Navidad."],["img/foto6.png.jpeg","Que cada estrella nos recuerde que siempre hay esperanza."],["img/foto7.png.jpeg","Los recuerdos más especiales se construyen con amor."],["img/foto8.png.jpeg","Que nunca se apague la luz de la felicidad en nuestro hogar."],["img/foto9.png.jpeg","La magia está en disfrutar juntos de las pequeñas cosas."],["img/foto10.png.png","Cada sonrisa hace que esta Navidad sea todavía más especial."],["img/foto11.png.jpeg","Que la paz y el amor sean nuestros mejores compañeros."],["img/foto12.png.jpeg","Hay momentos que pasan y recuerdos que viven para siempre."],["img/foto13.png.jpeg","La felicidad se multiplica cuando tenemos con quién compartirla."],["img/foto14.png.jpeg","Que la ilusión de la Navidad permanezca viva en nuestros corazones."],["img/foto15.png.jpeg","El amor convierte cualquier lugar en el hogar más hermoso."],["img/foto16.png.png","Que cada abrazo sea una promesa de cariño y unión."],["img/foto17.png.png","La Navidad nos enseña que estar juntos es una bendición."],["img/foto18.png.png","Que los buenos deseos se conviertan en momentos inolvidables."],["img/foto19.png.png","Nuestro hogar brilla más cuando está lleno de amor."],["img/foto20.png.png","Que nunca nos falten sueños, esperanza y razones para celebrar."],["img/foto21.png.png","La magia de la Navidad vive aquí, en cada recuerdo y en cada corazón."]].map(([image, message]) => ({ image, message }));
 
@@ -19,6 +20,7 @@ photos.slice(0, 8).forEach((photo, index) => {
   card.addEventListener("click", () => openPhoto(index));
 
   const img = document.createElement("img");
+  img.classList.add("photo-image", `photo-image-${index + 1}`);
   img.src = photo.image;
   img.alt = `Recuerdo navideño ${index + 1}`;
   img.loading = "lazy";
@@ -48,6 +50,7 @@ memoryPhotos.forEach((photo, offset) => {
   slide.className = "memory-slide";
 
   const img = document.createElement("img");
+  img.classList.add("photo-image", `photo-image-${index + 1}`);
   img.src = photo.image;
   img.alt = `Recuerdo navideño ${index + 1}`;
   img.loading = "lazy";
@@ -104,6 +107,7 @@ photos.slice(17).forEach((photo, offset) => {
   card.className = "photo-card";
 
   const img = document.createElement("img");
+  img.classList.add("photo-image", `photo-image-${index + 1}`);
   img.src = photo.image;
   img.alt = `Recuerdo navideño ${index + 1}`;
   img.loading = "lazy";
@@ -139,9 +143,12 @@ if ("IntersectionObserver" in window) {
 
 function openPhoto(index) {
   currentPhoto = index;
+  previousFocusedElement = document.activeElement;
   updatePhoto();
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeLightbox").focus();
 }
 
 function updatePhoto() {
@@ -155,6 +162,10 @@ function updatePhoto() {
 function closePhoto() {
   lightbox.classList.remove("open");
   lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (previousFocusedElement && typeof previousFocusedElement.focus === "function") {
+    previousFocusedElement.focus();
+  }
 }
 
 document.getElementById("closeLightbox").addEventListener("click", closePhoto);
@@ -170,6 +181,24 @@ document.getElementById("nextPhoto").addEventListener("click", () => {
   currentPhoto = (currentPhoto + 1) % photos.length;
   updatePhoto();
 });
+
+// En móviles también se puede pasar de una fotografía a otra
+// deslizando dentro del visor ampliado.
+let lightboxTouchStartX = 0;
+lightbox.addEventListener("touchstart", (event) => {
+  lightboxTouchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+lightbox.addEventListener("touchend", (event) => {
+  if (!lightbox.classList.contains("open")) return;
+  const deltaX = event.changedTouches[0].clientX - lightboxTouchStartX;
+  if (Math.abs(deltaX) < 55) return;
+  if (deltaX < 0) {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+  } else {
+    currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+  }
+  updatePhoto();
+}, { passive: true });
 
 document.addEventListener("keydown", (event) => {
   if (!lightbox.classList.contains("open")) return;
