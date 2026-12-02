@@ -1,0 +1,701 @@
+
+/* ==========================================
+   NAVIDAD: LA MAGIA VIVE EN NUESTRO HOGAR
+   DISEÑO ORIGINAL + PORTADA Y FOTO FINAL
+   IMÁGENES EN FORMATO PNG
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff5dc;
+
+  background:
+    radial-gradient(ellipse at top, #183a70 0%, transparent 55%),
+    linear-gradient(180deg, #06132d, #101d40 55%, #071329);
+
+  background-attachment: fixed;
+}
+
+/* ==========================================
+   PORTADA INICIAL
+========================================== */
+
+.hero {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 85px 20px 65px;
+  min-height: 480px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      rgba(3, 12, 30, .62),
+      rgba(3, 12, 30, .78)
+    ),
+    url("img/portada.png.png") center 45% / cover no-repeat;
+
+  border-bottom: 2px solid #dcae4c;
+
+  box-shadow:
+    0 8px 30px #0008,
+    0 0 20px #ffcb5360;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: #ffe5a0;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #ffd36b;
+}
+
+.hero h1 {
+  max-width: 1000px;
+  margin: auto;
+  color: #ffdc79;
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.2;
+  text-shadow:
+    0 0 8px #ffcf4d,
+    0 0 25px #ff9d00;
+}
+
+.subtitle {
+  margin-top: 18px;
+  color: #fff0c5;
+  font-size: 18px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.gold-line {
+  width: min(500px, 75%);
+  height: 3px;
+  margin: 25px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffcf57,
+    #fff2bd,
+    #ffcf57,
+    transparent
+  );
+  box-shadow: 0 0 15px #ffbd36;
+  animation: glowLine 3s infinite alternate;
+}
+
+@keyframes glowLine {
+  from {
+    opacity: .55;
+    transform: scaleX(.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.welcome-message {
+  max-width: 720px;
+  margin: 20px auto;
+  color: #fff3d5;
+  font-size: 16px;
+  line-height: 1.8;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* ==========================================
+   SEPARADORES
+========================================== */
+
+.section-divider {
+  text-align: center;
+  padding: 25px 10px;
+  color: #ffda79;
+  font-size: 23px;
+  letter-spacing: 12px;
+  text-shadow: 0 0 15px #ffca55;
+}
+
+/* ==========================================
+   GALERÍA
+========================================== */
+
+.gallery-section {
+  width: min(1400px, 94%);
+  margin: auto;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  color: #ffdb79;
+  font-size: clamp(26px, 4vw, 40px);
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px #ffae24;
+}
+
+.gallery-description {
+  color: #fff0d0;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   TARJETAS DE FOTOS
+========================================== */
+
+.photo-card {
+  min-width: 0;
+  padding: 9px;
+  border-radius: 15px;
+
+  background: linear-gradient(
+    145deg,
+    #ffefbd,
+    #d99b36 35%,
+    #fff0bd 70%,
+    #b77720
+  );
+
+  border: 2px solid #ffda78;
+
+  box-shadow:
+    0 0 8px #ffcb53,
+    0 8px 20px #0009;
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity .7s ease,
+    transform .7s ease,
+    box-shadow .3s ease;
+}
+
+.photo-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-card:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 0 18px #ffce59,
+    0 12px 28px #000b;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+
+  border-radius: 9px;
+  border: 2px solid #fff0bd;
+
+  background: #101b35;
+  cursor: pointer;
+
+  transition: transform .3s ease;
+}
+
+.photo-card img:hover {
+  transform: scale(1.025);
+}
+
+.photo-number {
+  color: #674018;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+.photo-message {
+  color: #4c2912;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 5px 7px 10px;
+  text-align: center;
+  font-style: italic;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   FOTOGRAFÍA ESPECIAL AL FINAL DE LA GALERÍA
+========================================== */
+
+.final-photo-section {
+  width: min(1050px, 92%);
+  margin: 35px auto 45px;
+  text-align: center;
+}
+
+.final-photo-frame {
+  padding: 10px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #ffefbd,
+    #d99b36 35%,
+    #fff0bd 70%,
+    #b77720
+  );
+
+  border: 2px solid #ffda78;
+
+  box-shadow:
+    0 0 12px #ffcb53,
+    0 12px 30px #0009;
+}
+
+.final-photo-frame img {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  border-radius: 12px;
+  border: 2px solid #fff0bd;
+}
+
+.final-photo-caption {
+  margin-top: 20px;
+  color: #ffdc83;
+  font-size: clamp(17px, 3vw, 23px);
+  line-height: 1.6;
+  text-shadow: 0 0 12px #ffae24;
+  font-style: italic;
+}
+
+/* ==========================================
+   MENSAJE CENTRAL NAVIDEÑO
+========================================== */
+
+.christmas-message {
+  max-width: 850px;
+  width: 90%;
+  margin: 35px auto;
+  padding: 35px 25px;
+
+  text-align: center;
+  line-height: 1.9;
+  color: #fff0d2;
+
+  background: rgba(5, 16, 40, .78);
+  border: 2px solid #dcae4c;
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 12px #ffcb53,
+    inset 0 0 25px #d49b321c;
+}
+
+.christmas-message h2 {
+  color: #ffdb79;
+  font-size: clamp(23px, 4vw, 34px);
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px #ffae24;
+}
+
+.christmas-message p {
+  margin-bottom: 15px;
+}
+
+.christmas-message .final-quote {
+  color: #ffdc83;
+  font-size: 18px;
+  font-style: italic;
+  margin-top: 22px;
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+footer {
+  text-align: center;
+  padding: 35px 20px 100px;
+  color: #ffdf91;
+  line-height: 2;
+}
+
+footer p {
+  font-size: 17px;
+}
+
+footer span {
+  color: #fff0d0;
+  font-size: 15px;
+}
+
+/* ==========================================
+   BOTÓN DE MÚSICA
+========================================== */
+
+.music-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 15;
+
+  padding: 13px 20px;
+  border: 2px solid #ffdc79;
+  border-radius: 30px;
+
+  color: #ffe9ad;
+  background: rgba(5, 17, 43, .95);
+
+  font-size: 14px;
+  cursor: pointer;
+
+  box-shadow: 0 0 15px #ffbf3c;
+  transition: .3s ease;
+}
+
+.music-button:hover {
+  background: #60431b;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   NIEVE
+========================================== */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .75;
+  text-shadow: 0 0 7px white;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* ==========================================
+   VISOR DE FOTOGRAFÍAS
+========================================== */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  background: rgba(2, 7, 20, .97);
+
+  align-items: center;
+  justify-content: center;
+  padding: 65px 55px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 900px;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+
+  border: 3px solid #ffdc79;
+  border-radius: 12px;
+
+  box-shadow: 0 0 25px #ffca55;
+}
+
+#lightboxMessage {
+  max-width: 650px;
+  margin-top: 20px;
+  padding: 0 12px;
+
+  color: #ffe5a0;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+#photoCounter {
+  color: #fff0c5;
+  margin-top: 12px;
+}
+
+.close-lightbox,
+.photo-arrow {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+
+  color: white;
+  background: #ffffff20;
+  border: 1px solid #ffdc79;
+  border-radius: 50%;
+
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.close-lightbox {
+  top: 20px;
+  right: 25px;
+}
+
+.photo-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.photo-arrow.prev {
+  left: 15px;
+}
+
+.photo-arrow.next {
+  right: 15px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ==========================================
+   TELÉFONOS
+========================================== */
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero {
+    min-height: 430px;
+    padding: 55px 16px 40px;
+    background-position: center;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .welcome-message {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .gallery-section {
+    width: 92%;
+  }
+
+  .gallery-section h2 {
+    font-size: 25px;
+  }
+
+  .gallery-description {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .photo-card {
+    padding: 6px;
+    border-radius: 11px;
+  }
+
+  .photo-card img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .photo-number {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  .photo-message {
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 4px 3px 7px;
+  }
+
+  .final-photo-section {
+    width: 92%;
+    margin: 25px auto 35px;
+  }
+
+  .final-photo-frame {
+    padding: 6px;
+    border-radius: 13px;
+  }
+
+  .final-photo-frame img {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+  }
+
+  .final-photo-caption {
+    font-size: 16px;
+  }
+
+  .christmas-message {
+    width: 92%;
+    padding: 25px 17px;
+    margin: 25px auto;
+  }
+
+  .christmas-message h2 {
+    font-size: 24px;
+  }
+
+  .christmas-message p {
+    font-size: 14px;
+  }
+
+  .christmas-message .final-quote {
+    font-size: 15px;
+  }
+
+  .section-divider {
+    font-size: 18px;
+    letter-spacing: 5px;
+    padding: 20px 5px;
+  }
+
+  footer {
+    padding: 30px 15px 95px;
+  }
+
+  footer p {
+    font-size: 14px;
+  }
+
+  .lightbox {
+    padding: 60px 35px;
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 55vh;
+  }
+
+  #lightboxMessage {
+    font-size: 14px;
+    margin-top: 15px;
+  }
+
+  .close-lightbox,
+  .photo-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .photo-arrow.prev {
+    left: 3px;
+  }
+
+  .photo-arrow.next {
+    right: 3px;
+  }
+
+  .music-button {
+    bottom: 12px;
+    left: 12px;
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   TELÉFONOS MUY PEQUEÑOS
+========================================== */
+
+@media (max-width: 360px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-card img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+}
