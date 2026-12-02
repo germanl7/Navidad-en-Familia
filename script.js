@@ -81,29 +81,40 @@ photos.slice(17).forEach((photo, offset) => {
   gallery.appendChild(card);
 });
 
-// El desplazamiento hace girar la rueda sin afectar el resto de la página.
+// El desplazamiento hace girar la rueda siempre hacia adelante.
+// La animación empieza después del título y termina antes de salir de la sección.
 const circularSection = document.querySelector(".circular-gallery-section");
+const circularIntro = document.querySelector(".circular-gallery-intro");
+const circularStage = document.querySelector(".circular-gallery-stage");
 const circularCards = Array.from(document.querySelectorAll(".circular-photo-card"));
+
 function updateCircularGallery() {
-  if (!circularSection || !circularCards.length) return;
+  if (!circularSection || !circularCards.length || !circularIntro || !circularStage) return;
+
   const rect = circularSection.getBoundingClientRect();
-  const scrollable = Math.max(1, circularSection.offsetHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-  const rotation = progress * 360;
+  const startOffset = circularIntro.offsetHeight + 35;
+  const travel = Math.max(300, circularSection.offsetHeight - circularIntro.offsetHeight - circularStage.offsetHeight - 100);
+  const distance = -rect.top - startOffset;
+  const progress = Math.min(1, Math.max(0, distance / travel));
+  const rotation = progress * 540;
   const radius = window.innerWidth < 600 ? 145 : 215;
+
   circularCards.forEach((card, index) => {
     const angle = (index * 360 / circularCards.length) + rotation;
     const radians = angle * Math.PI / 180;
     const x = Math.sin(radians) * radius;
     const y = -Math.cos(radians) * radius;
     const depth = Math.cos(radians);
-    const scale = 0.78 + Math.max(0, depth) * 0.25;
+    const front = Math.max(0, depth);
+    const scale = 0.78 + front * 0.25;
+
     card.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
-    card.style.opacity = String(0.48 + Math.max(0, depth) * 0.52);
+    card.style.opacity = String(0.48 + front * 0.52);
     card.style.zIndex = String(Math.round((depth + 1) * 10));
-    card.style.filter = `blur(${(1 - Math.max(0, depth)) * 1.4}px)`;
+    card.style.filter = `blur(${(1 - front) * 1.4}px)`;
   });
 }
+
 let circularTicking = false;
 window.addEventListener("scroll", () => {
   if (!circularTicking) {
