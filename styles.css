@@ -22,8 +22,9 @@ body {
   color: #fff5dc;
 
   background:
-    radial-gradient(ellipse at top, #183a70 0%, transparent 55%),
-    linear-gradient(180deg, #06132d, #101d40 55%, #071329);
+    radial-gradient(ellipse at top, #65764a 0%, transparent 58%),
+    radial-gradient(ellipse at 85% 28%, #8a563755 0%, transparent 42%),
+    linear-gradient(180deg, #263725 0%, #34452e 48%, #1c2b20 100%);
 
   background-attachment: fixed;
 }
