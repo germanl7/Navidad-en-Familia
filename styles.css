@@ -388,7 +388,7 @@ footer span {
 }
 
 .music-button:hover {
-  background: #60431b;
+  background: #80602f;
   transform: translateY(-3px);
 }
 
@@ -886,8 +886,8 @@ footer span {
 
   position: relative;
   min-height: 1450px;
-  margin: 25px auto 20px;
-  padding: 20px 0;
+  margin: 110px auto 20px;
+  padding: 55px 0 20px;
   isolation: isolate;
 }
 .circular-gallery-intro {
@@ -981,7 +981,11 @@ footer span {
   text-align: center;
 }
 @media (max-width: 600px) {
-  .circular-gallery-section { min-height: 1250px; }
+  .circular-gallery-section {
+    min-height: 1250px;
+    margin-top: 80px;
+    padding-top: 42px;
+  }
   .circular-gallery-stage { height: 420px; margin-top: -210px; top: calc(50vh - 210px); }
   .circular-gallery { width: 94vw; height: 420px; }
   .circular-photo-card { width: 132px; min-height: 137px; padding: 6px; }
