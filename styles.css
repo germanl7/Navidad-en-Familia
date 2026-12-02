@@ -1024,3 +1024,70 @@ footer span {
     letter-spacing: 2px;
   }
 }
+
+
+/* ==========================================
+   AJUSTE DE ESPACIO Y RECORRIDO DE LA RUEDA
+   La sección ya no deja un hueco exagerado ni
+   mantiene la galería atrapada al desplazarse.
+========================================== */
+.circular-gallery-section {
+  min-height: 1120px;
+  margin: 70px auto 25px;
+  padding: 42px 0 25px;
+  position: relative;
+  isolation: isolate;
+}
+
+.circular-gallery-intro {
+  margin: 0 auto 18px;
+  padding: 8px 16px 0;
+}
+
+.circular-gallery-stage {
+  position: sticky;
+  top: calc(50vh - 260px);
+  height: 520px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.circular-gallery {
+  width: min(560px, 94vw);
+  height: 520px;
+}
+
+.circular-hint {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  margin: 0 auto;
+  padding: 8px 12px 0;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .circular-gallery-section {
+    min-height: 980px;
+    margin: 55px auto 20px;
+    padding: 34px 0 20px;
+  }
+
+  .circular-gallery-intro {
+    margin-bottom: 12px;
+  }
+
+  .circular-gallery-stage {
+    top: calc(50vh - 210px);
+    height: 420px;
+    margin: 0 auto;
+  }
+
+  .circular-gallery {
+    width: 94vw;
+    height: 420px;
+  }
+}
