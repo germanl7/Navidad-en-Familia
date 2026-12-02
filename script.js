@@ -35,67 +35,27 @@ photos.slice(0, 8).forEach((photo, index) => {
   carousel.appendChild(card);
 });
 
-// Fotografías 9 a 17: carrusel deslizable con flechas y gesto táctil.
-const memoryTrack = document.getElementById("memoryTrack");
-const memoryViewport = document.getElementById("memoryViewport");
-const memoryCounter = document.getElementById("memoryCounter");
-const memoryPhotos = photos.slice(8, 17);
-let memoryIndex = 0;
-
-memoryPhotos.forEach((photo, offset) => {
+// Fotografías 9 a 17: nueva galería circular controlada por el desplazamiento.
+const circularGallery = document.getElementById("circularGallery");
+const circularPhotos = photos.slice(8, 17);
+circularPhotos.forEach((photo, offset) => {
   const index = offset + 8;
-  const slide = document.createElement("article");
-  slide.className = "memory-slide";
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "circular-photo-card";
+  card.setAttribute("aria-label", `Abrir recuerdo ${index + 1}`);
+  card.addEventListener("click", () => openPhoto(index));
 
   const img = document.createElement("img");
   img.src = photo.image;
   img.alt = `Recuerdo navideño ${index + 1}`;
   img.loading = "lazy";
-  img.addEventListener("click", () => openPhoto(index));
 
-  const title = document.createElement("h4");
-  title.textContent = `✨ Recuerdo ${index + 1} ✨`;
-
-  const message = document.createElement("p");
-  message.textContent = photo.message;
-
-  slide.append(img, title, message);
-  memoryTrack.appendChild(slide);
+  const caption = document.createElement("span");
+  caption.textContent = `✨ Recuerdo ${index + 1} ✨`;
+  card.append(img, caption);
+  circularGallery.appendChild(card);
 });
-
-function updateMemoryCarousel() {
-  memoryTrack.style.transform = `translateX(-${memoryIndex * 100}%)`;
-  memoryCounter.textContent = `Recuerdo ${memoryIndex + 9} de 17`;
-  document.getElementById("memoryPrev").disabled = memoryIndex === 0;
-  document.getElementById("memoryNext").disabled = memoryIndex === memoryPhotos.length - 1;
-}
-
-document.getElementById("memoryPrev").addEventListener("click", () => {
-  if (memoryIndex > 0) {
-    memoryIndex--;
-    updateMemoryCarousel();
-  }
-});
-document.getElementById("memoryNext").addEventListener("click", () => {
-  if (memoryIndex < memoryPhotos.length - 1) {
-    memoryIndex++;
-    updateMemoryCarousel();
-  }
-});
-
-// También permite deslizar con el dedo en teléfonos.
-let touchStartX = 0;
-memoryViewport.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].clientX;
-}, { passive: true });
-memoryViewport.addEventListener("touchend", (event) => {
-  const deltaX = event.changedTouches[0].clientX - touchStartX;
-  if (Math.abs(deltaX) < 45) return;
-  if (deltaX < 0 && memoryIndex < memoryPhotos.length - 1) memoryIndex++;
-  if (deltaX > 0 && memoryIndex > 0) memoryIndex--;
-  updateMemoryCarousel();
-}, { passive: true });
-updateMemoryCarousel();
 
 // Las últimas 4 fotografías quedan fuera de la rueda, en una cuadrícula final.
 photos.slice(17).forEach((photo, offset) => {
@@ -120,6 +80,53 @@ photos.slice(17).forEach((photo, offset) => {
   card.append(img, number, message);
   gallery.appendChild(card);
 });
+
+// El desplazamiento hace girar la rueda siempre hacia adelante.
+// La animación empieza después del título y termina antes de salir de la sección.
+const circularSection = document.querySelector(".circular-gallery-section");
+const circularIntro = document.querySelector(".circular-gallery-intro");
+const circularStage = document.querySelector(".circular-gallery-stage");
+const circularCards = Array.from(document.querySelectorAll(".circular-photo-card"));
+
+function updateCircularGallery() {
+  if (!circularSection || !circularCards.length || !circularIntro || !circularStage) return;
+
+  const rect = circularSection.getBoundingClientRect();
+  const startOffset = circularIntro.offsetHeight + 35;
+  const travel = Math.max(300, circularSection.offsetHeight - circularIntro.offsetHeight - circularStage.offsetHeight - 100);
+  const distance = -rect.top - startOffset;
+  const progress = Math.min(1, Math.max(0, distance / travel));
+  const rotation = progress * 540;
+  const radius = window.innerWidth < 600 ? 145 : 215;
+
+  circularCards.forEach((card, index) => {
+    const angle = (index * 360 / circularCards.length) + rotation;
+    const radians = angle * Math.PI / 180;
+    const x = Math.sin(radians) * radius;
+    const y = -Math.cos(radians) * radius;
+    const depth = Math.cos(radians);
+    const front = Math.max(0, depth);
+    const scale = 0.78 + front * 0.25;
+
+    card.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+    card.style.opacity = String(0.48 + front * 0.52);
+    card.style.zIndex = String(Math.round((depth + 1) * 10));
+    card.style.filter = `blur(${(1 - front) * 1.4}px)`;
+  });
+}
+
+let circularTicking = false;
+window.addEventListener("scroll", () => {
+  if (!circularTicking) {
+    window.requestAnimationFrame(() => {
+      updateCircularGallery();
+      circularTicking = false;
+    });
+    circularTicking = true;
+  }
+}, { passive: true });
+window.addEventListener("resize", updateCircularGallery);
+updateCircularGallery();
 
 // Animación de aparición de las tarjetas inferiores.
 if ("IntersectionObserver" in window) {
